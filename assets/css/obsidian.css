@@ -423,24 +423,30 @@ body.mobile-menu-open {overflow:hidden;}
   .desktop-break {display:none;}
   .obsidian .hero-actions {margin-top:22px;gap:12px;}
   .obsidian .hero-actions .button {min-width:0;min-height:46px;font-size:12px;padding:11px 20px;flex:1;gap:9px;max-width:190px;}
-  .hero-facts {margin-top:22px;gap:18px;}
+  .hero-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;margin-top:24px;gap:16px 18px;}
   .hero-facts>div {padding-right:18px;}
   .hero-facts dt {font-size:23px;margin-bottom:7px;}
-  .hero-facts dd {font-size:9px;}
-  .hero-facts>div:last-child {flex:1;}
+  .hero-facts dd {font-size:11px;}
+  .hero-facts>div:nth-child(2) {border:0;padding-right:0;}
+  .hero-facts>div:last-child {grid-column:1/-1;display:flex;align-items:center;gap:12px;}
   .hero-facts>div:last-child dt .ui-icon {width:22px;height:22px;}
-  .hero-stage {position:relative;top:auto;bottom:auto;right:auto;width:100%;height:260px;margin-top:8px;}
-  .hero-showcase {width:74%;right:13%;bottom:5%;transform:rotateY(-10deg) rotateX(6deg) rotateZ(-3deg);border-radius:10px;}
+  /* Let text and the card determine their own height on phones. Fixed-height,
+     bottom-anchored cards can grow upward over the facts as their width grows. */
+  .hero-stage {position:relative;top:auto;bottom:auto;right:auto;width:100%;height:auto;min-height:260px;margin-top:16px;padding:28px 32px 44px;}
+  .hero-showcase {position:relative;width:100%;max-width:480px;right:auto;bottom:auto;margin-inline:auto;transform:rotateY(-10deg) rotateX(6deg) rotateZ(-3deg);border-radius:10px;}
   .showcase-top {padding:9px 13px;min-height:39px;}
   .showcase-top>.fjr-monogram {font-size:17px;}
   .showcase-top>span:nth-child(2) {font-size:7px;}
-  .showcase-caption {left:14px;bottom:10px;}
+  .showcase-image {display:flex;flex-direction:column;aspect-ratio:auto;}
+  .showcase-image picture {height:auto;aspect-ratio:1.85;}
+  .showcase-image-shade {display:none;}
+  .showcase-caption {position:static;padding:14px 12px 8px;}
   .obsidian .showcase-caption h2 {font-size:21px;}
-  .showcase-caption>span {font-size:7px;}
+  .showcase-caption>span {display:block;font-size:10px;line-height:1.6;}
   .showcase-bottom {padding:7px 12px;}
-  .showcase-bottom>a {font-size:10px;}
-  .showcase-controls button {width:32px;height:32px;}
-  .scene-coordinate {right:14%;bottom:4%;font-size:7px;}
+  .showcase-bottom>a {font-size:11px;min-height:44px;}
+  .showcase-controls button {width:44px;height:44px;}
+  .scene-coordinate {display:none;}
   .hero-bottom {display:none;}
   .obsidian[data-hero-home] #about {padding-top:24px;}
   .hero-local-date {font-size:7px;}
@@ -529,13 +535,13 @@ body.mobile-menu-open {overflow:hidden;}
   .mobile-brand-name {display:none;}
   .obsidian .hero-name {font-size:48px;}
   .hero-copy {padding:100px 20px 0;}
-  .hero-stage {height:250px;}
+  .hero-stage {padding-inline:28px;}
   .hero-intro {margin-bottom:12px;}
   .obsidian .hero-actions {margin-top:18px;}
   .hero-facts {margin-top:18px;}
   .hero-facts {gap:12px;}
   .hero-facts>div {padding-right:12px;}
-  .hero-facts dd {font-size:8px;}
+  .hero-facts dd {font-size:11px;}
   .obsidian .hero-actions .button {padding-inline:14px;font-size:11px;}
   .obsidian .feedback-panel .panel-topline {align-items:flex-start;flex-direction:column;}
   .obsidian .feedback-selectors {grid-template-columns:1fr;}
@@ -649,7 +655,10 @@ body.mobile-menu-open {overflow:hidden;}
 }
 
 /* Content-sized About and Skills layouts, without oversized empty panels. */
-.obsidian[data-workspace=about] .profile-editorial {grid-template-columns:minmax(0,1fr) minmax(260px,.36fr);align-items:start;gap:16px;}
+.obsidian[data-workspace=about] .workspace-main {container:about-layout / inline-size;}
+.obsidian[data-workspace=about] .profile-editorial {grid-template-columns:minmax(0,1fr) minmax(260px,.36fr);align-items:stretch;gap:16px;}
+.obsidian[data-workspace=about] :is(.profile-editorial,.profile-editorial>*,.profile-card>*,.biography>*,.timeline-panel,.profile-timeline li>*) {min-width:0;max-width:100%;}
+.obsidian[data-workspace=about] :is(.profile-identity,.biography,.founder-note,.profile-timeline) {overflow-wrap:anywhere;}
 .obsidian[data-workspace=about] .profile-editorial .profile-card {grid-template-columns:128px minmax(0,1fr) auto;gap:22px;padding:22px;}
 .obsidian[data-workspace=about] .profile-portrait img {width:128px;height:128px;}
 .obsidian[data-workspace=about] .profile-identity h3 {font-size:30px;margin:8px 0;}
@@ -734,4 +743,26 @@ body.mobile-menu-open {overflow:hidden;}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .obsidian .stack-catalog>.glass-panel:hover {translate:0 -3px;}
+}
+
+/* Fit the available content column, including narrow embedded previews and zoom.
+   Viewport breakpoints alone do not account for the space used by the sidebar. */
+@container about-layout (max-width:1050px) {
+  .obsidian[data-workspace=about] .profile-editorial .profile-card {grid-template-columns:128px minmax(0,1fr);}
+  .obsidian[data-workspace=about] .profile-portrait {grid-column:1;grid-row:1/3;}
+  .obsidian[data-workspace=about] .profile-links {grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:12px 18px;align-items:center;}
+  .obsidian[data-workspace=about] .profile-editorial .biography {grid-template-columns:minmax(0,1fr);gap:12px;}
+}
+@container about-layout (max-width:850px) {
+  .obsidian[data-workspace=about] .profile-editorial {grid-template-columns:minmax(0,1fr);}
+  .obsidian[data-workspace=about] .profile-timeline {grid-template-columns:minmax(0,1fr);}
+}
+@container about-layout (max-width:600px) {
+  .obsidian[data-workspace=about] .profile-editorial .profile-card {grid-template-columns:minmax(0,1fr);gap:16px;}
+  .obsidian[data-workspace=about] .profile-portrait {grid-column:1;grid-row:auto;display:flex;align-items:center;gap:18px;}
+  .obsidian[data-workspace=about] .profile-portrait img {width:88px;height:88px;}
+  .obsidian[data-workspace=about] .profile-links {grid-column:1;grid-row:auto;}
+  .obsidian[data-workspace=about] .profile-links .button {white-space:normal;}
+  .obsidian[data-workspace=about] .profile-timeline li {grid-template-columns:minmax(0,1fr);gap:5px;}
+  .obsidian[data-workspace=about] :is(.knowledge-grid,.process-grid,.credentials-grid) {grid-template-columns:minmax(0,1fr);}
 }
