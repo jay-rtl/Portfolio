@@ -1,0 +1,14 @@
+/* Chrome Black: neutral blacks, restrained silver, and clear surface hierarchy. */
+:root {
+  --color-background: #080808;
+  --color-container: #121212;
+  --color-featured: #1C1C1C;
+  --color-hover: #282828;
+  --color-border: #363636;
+  --color-accent: #C0C0C0;
+  --color-text: #F5F5F5;
+  --color-secondary: #A3A3A3;
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+}

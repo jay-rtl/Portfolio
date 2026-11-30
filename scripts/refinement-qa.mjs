@@ -12,6 +12,8 @@ try{
   await p.setViewportSize({width,height:1000});
   for(const id of ['overview','projects','systems','services','stack','about','testimonials','contact']){
    await p.goto('http://localhost:4321'+routes[id]);await p.waitForTimeout(700);
+   // Scan the finished entrance, rather than sampling contrast mid-opacity tween.
+   if(id==='overview')await p.waitForFunction(()=>['.hero-actions','.hero-facts'].every(selector=>Number(getComputedStyle(document.querySelector(selector)).opacity)>=.999));
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' overflow');
    const audit=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
    violations.push(...audit.violations.map(v=>({width,id,rule:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));

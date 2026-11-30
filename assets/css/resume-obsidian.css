@@ -1,26 +1,26 @@
-/* Screen presentation only. Existing readable print styles remain untouched. */
+/* Screen-only materials share the portfolio palette; print remains ink on paper. */
 @media screen {
-  :root {color-scheme:dark;--canvas:#050505;--paper:#101114;--ink:#f5f6f7;--muted:#bfc3ca;--subtle:#a0a3aa;--accent:#e3e5e8;--accent-soft:#23252a;--side:#151619;--line:#ffffff26;}
+  :root {
+    color-scheme:dark;
+    --canvas:var(--color-background); --paper:var(--color-container);
+    --ink:var(--color-text); --muted:var(--color-secondary); --subtle:var(--color-secondary);
+    --accent:var(--color-accent); --accent-soft:var(--color-featured);
+    --side:var(--color-container); --line:var(--color-border);
+  }
   body {font-family:'Segoe UI',Arial,Helvetica,sans-serif;}
-  .page {box-shadow:0 24px 80px #0006;}
+  .page {border-color:var(--line);border-radius:var(--radius-lg);box-shadow:none;}
+  .top {background:var(--accent-soft);border-color:var(--line);box-shadow:none;}
   .top::after {content:'FJR.';font-size:18px;font-style:italic;}
-  .skill {color:#e3e5e8;}
-  .page {border-color:#d9dde359;border-radius:24px;box-shadow:inset 1px 1px 2px #ffffffbd,0 0 16px #ffffff10;}
-  .top,.project,.skill {
-    background:linear-gradient(135deg,#f0f3f54d,#ffffff0b 65%),#080a0c;
-    border-color:#d9dde359;box-shadow:inset 1px 1px 2px #ffffffbd,0 0 16px #ffffff10;
-  }
+  .side {background:var(--side);}
+  .skill {color:var(--muted);background:transparent;border-radius:var(--radius-sm);box-shadow:none;}
   .projects {gap:12px;}
-  .project {border:1px solid #d9dde359;border-radius:16px;padding:14px;}
-  .skill {border-radius:20px;}
-  a:focus-visible {outline:2px solid #f5f6f7;outline-offset:4px;}
-  .project:focus-within {border-color:#edf0f3a6;box-shadow:inset 1px 1px 2px #ffffffe6,0 0 24px #ffffff1c;}
-  @media(hover:hover) and (pointer:fine) {
-    .project {transition:translate 240ms ease,border-color 220ms ease,box-shadow 220ms ease;}
-    .project:hover {border-color:#edf0f3a6;box-shadow:inset 1px 1px 2px #ffffffe6,0 0 24px #ffffff1c;}
-  }
-  @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    .project:hover {translate:0 -3px;}
+  .project {border:1px solid transparent;border-top-color:var(--line);border-radius:0;padding:14px;background:transparent;box-shadow:none;}
+  a {transition:color 220ms ease;}
+  a:hover {color:var(--ink);}
+  a:focus-visible {outline:2px solid var(--accent);outline-offset:4px;}
+  @media(max-width:650px) {
+    html,body {background:var(--canvas);}
+    .page {border-radius:0;}
   }
 }
 @media print {
