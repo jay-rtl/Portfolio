@@ -7,7 +7,10 @@ import vm from 'node:vm';
 
 test('all existing projects retain screenshots, case routes, and required content', () => {
   const data = portfolioData();
-  assert.equal(data.projects.length,11);
+  assert.equal(data.projects.length,14);
+  assert.equal(new Set(data.projects.map(p=>p.slug)).size,14);
+  assert.equal(data.projects[0].slug,'quality-general-services');
+  assert.equal(data.projects.filter(p=>p.slug==='tastar').length,1);
   for (const project of data.projects) {
     assert(existsSync(path.join(root,project.image)), project.slug + ' preview');
     assert(existsSync(path.join(root,'work',project.slug,'index.html')), project.slug + ' case study');
@@ -27,6 +30,27 @@ test('Davis preview and case-study sharing image use the updated homepage captur
   assert.match(project.imageAlt,/EJ beside the service vehicle/);
   const html = readFileSync(path.join(root,'work/davis-pest-solutions/index.html'),'utf8');
   assert.match(html,/property="og:image" content="https:\/\/francisjaywork\.tech\/img\/davis-pest-solutions-updated\.webp"/);
+});
+
+test('new public projects retain approved URLs, concept status, and accurate local image dimensions', () => {
+  const data=portfolioData();
+  const expected={
+    'quality-general-services':'https://qualitygeneralservices.net/',
+    'comfort-base':'https://jay-rtl.github.io/comfortbase/',
+    'australis-live':'https://jay-rtl.github.io/AUSTRALISLIVE/'
+  };
+  for(const [slug,url] of Object.entries(expected)) {
+    const p=data.projects.find(p=>p.slug===slug);
+    assert.equal(p.url,url);assert.equal(p.imageWidth,1440);assert.equal(p.imageHeight,1000);
+    const html=readFileSync(path.join(root,'work',slug,'index.html'),'utf8');
+    assert(html.includes('width="1440" height="1000"'));
+    assert(html.includes('https://francisjaywork.tech/'+p.image));
+  }
+  assert(data.projects.find(p=>p.slug==='comfort-base').isConcept);
+  assert.deepEqual(Array.from(data.upcomingProjects,p=>p.title),['Your Estates Philippines']);
+  assert.equal(data.upcomingProjects[0].status,'In Development');
+  assert(!data.upcomingProjects[0].url);
+  assert.equal(data.projects[0].features.length,8);
 });
 test('local routes support both root preview and the GitHub Pages subdirectory', () => {
   assert.equal(resolvePublicPath('/'),path.join(root,'index.html'));
@@ -98,7 +122,7 @@ test('custom domain, crawler files, and founder role stay consistent', () => {
   const sitemap = readFileSync(path.join(root,'sitemap.xml'),'utf8');
   assert.match(robots,new RegExp('Sitemap: ' + domain.replaceAll('.','\\.') + '/sitemap\\.xml'));
   assert(!sitemap.includes('jay-rtl.github.io'));
-  assert.equal((sitemap.match(/<loc>/g) || []).length,21);
+  assert.equal((sitemap.match(/<loc>/g) || []).length,24);
   assert.equal(readFileSync(path.join(root,'CNAME'),'utf8').trim(),'francisjaywork.tech');
   for (const file of ['about/index.html','resume/index.html','resume.html']) {
     const html = readFileSync(path.join(root,file),'utf8');
@@ -150,7 +174,7 @@ test('primary navigation uses independent pages and the home contains only its h
   }
 });
 
-test('Obsidian serves local assets with real HTML, progressive WebGL, and reduced-motion support', () => {
+test('Chrome serves local assets, real project HTML, and reduced-motion support', () => {
   const home=readFileSync(path.join(root,'index.html'),'utf8');
   assert(home.includes('obsidian-components.js'));
   assert(home.includes('ScrollTrigger.min.js'));
@@ -163,7 +187,8 @@ test('Obsidian serves local assets with real HTML, progressive WebGL, and reduce
   assert(scene.includes('webgl2'));
   assert(scene.includes('dispose()'));
   const controller=readFileSync(path.join(root,'assets/js/obsidian.js'),'utf8');
-  assert(controller.includes('import(href('));
+  assert(!home.includes('data-hero-canvas-host'));
+  assert(controller.includes('prefers-reduced-motion: reduce'));
   assert(controller.includes('inert=open'));
   assert(controller.includes('context?.revert()'));
 });

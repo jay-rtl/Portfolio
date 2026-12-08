@@ -11,6 +11,55 @@ window.PORTFOLIO_DATA={base:"/Portfolio",projects:[
 {slug:"ihelp-friendship",title:"iHelp Friendship",projectType:"Humanitarian Organization Website",category:"Humanitarian · Nonprofit · Organization Website",filters:["business"],image:"img/ihelp-friendship-preview.webp",imageAlt:"ihelpfriendship homepage with the headline Hope grows through friendship and a community gathering in Bohol",url:"https://www.ihelpfriendship.com/",description:"A humanitarian organization website presenting ihelpfriendship's community work in Bohol, from support for students and seniors to education and awareness initiatives.",challenge:"Introduce the organization's story and community initiatives clearly while helping visitors discover its work and ways to support it.",solution:"A photography-led website connecting the organization's story, vision, community programs, project gallery, and support information through clear navigation and calls to action.",features:["Organization story, mission, and vision","Community program presentation","Projects and photography gallery","Support and participation pathways","Responsive navigation","Editorial typography and image-led storytelling"],tech:["HTML","CSS","JavaScript","Responsive Design"],value:"A clear digital home where visitors can understand the organization's work, explore community initiatives, and find ways to get involved."}
 ],pricing:[{name:"Starter Website",price:"$150",description:"For small businesses needing a professional starting point.",items:["1–5 pages based on scope","Responsive design","Contact form","Basic SEO","Social links","Basic deployment"],cta:"Get a Quote"},{name:"Business Website",price:"$500–$1,000",featured:true,description:"For businesses that need stronger structure, credibility, and lead capture.",items:["Custom multi-page design","WordPress / Elementor","Lead capture and advanced forms","Basic automation","Analytics setup","SEO foundation"],cta:"Discuss My Project"},{name:"Custom Website / System",price:"$2,000+",description:"For projects involving custom workflows and connected tools.",items:["Booking systems","Admin dashboards","Automation","E-commerce","Customer management","Custom integrations"],cta:"Request a Consultation"}]};
 
+window.PORTFOLIO_DATA.projects.unshift({
+  slug: "quality-general-services", title: "Quality General Services", projectType: "Full-Stack Website & Business Management System",
+  category: "Full-Stack Website & Business Management System", filters: ["business", "systems"],
+  image: "img/quality-general-services-preview.webp", imageAlt: "Public Quality General Services homepage showing restoration workers and the headline Built on Experience. Driven by Quality.",
+  url: "https://qualitygeneralservices.net/", location: "Canada", role: "Web & business systems development",
+  imageWidth: 1440, imageHeight: 1000,
+  description: "A corporate website and connected business management system for Quality General Services in Canada, bringing customer enquiries, staff operations, and administration together.",
+  intro: "Quality General Services provides restoration support, commercial cleaning, and workforce solutions in Calgary, Canada. This project combines its public corporate website with business tools for employees and administrators.",
+  challenge: "Connect a clear customer-facing presence with the daily work of managing enquiries, employees, payroll, quotations, and invoices.",
+  solution: "A full-stack website and business management system covering the public service offer, customer reviews, centralized inquiries, employee attendance, payroll, quotations, invoicing, and separate administrative and employee dashboards.",
+  features: ["Corporate website", "Employee attendance management", "Payroll management", "Quotation and invoicing system", "Centralized inquiries", "Customer review system", "Administrative dashboard", "Employee dashboard"],
+  tech: ["Full-Stack Development", "Responsive Design", "Business Workflows"],
+  technicalTitle: "A public website. A connected operation.",
+  technical: "The scope connects the corporate website with attendance, payroll, quotations, invoicing, inquiries, customer reviews, and administrative and employee dashboards. The preview shows only the publicly accessible homepage.",
+  value: "One connected scope for the customer experience and the work behind it."
+});
+window.PORTFOLIO_DATA.projects.splice(1,0,
+  {
+    slug: "comfort-base", title: "Comfort Base", projectType: "Accommodation & Concierge Concept Website", category: "Hospitality / Concept Website", filters: ["business"],
+    image: "img/comfort-base-preview.webp", imageAlt: "Public Comfort Base concept homepage showing a furnished living space and the headline Your Stay. Your Base. Your Concierge.",
+    url: "https://jay-rtl.github.io/comfortbase/", isConcept: true,
+    imageWidth: 1440, imageHeight: 1000,
+    description: "An accommodation and virtual concierge concept website, presenting places to stay, guest assistance, extended stays, and property partnerships. The public preview includes clearly labeled sample listings.",
+    challenge: "Present accommodation and concierge services in one clear visitor journey while distinguishing real property photography from concept listings.",
+    solution: "A hospitality-focused interface with property presentation, concierge service categories, extended-stay information, and separate paths for guests and property owners.",
+    features: ["Accommodation presentation", "Virtual concierge service categories", "Extended-stay information", "Guest and property-partner pathways", "Clearly labeled sample listings", "Responsive navigation"],
+    tech: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+    technical: "The public concept presents accommodation and concierge content through responsive pages. Sample listings remain labeled as concepts; the portfolio does not claim a completed booking or payment system.",
+    value: "A considered concept connecting a place to stay with the assistance around it."
+  },
+  {
+    slug: "australis-live", title: "Australis Live", projectType: "Entertainment & Live Events Website", category: "Entertainment / Events Website", filters: ["business"],
+    image: "img/australis-live-preview.webp", imageAlt: "Public Australis Live homepage with gold concert lighting, a crowd, and the headline Creating moments that inspire people.",
+    url: "https://jay-rtl.github.io/AUSTRALISLIVE/",
+    imageWidth: 1440, imageHeight: 1000,
+    description: "An entertainment and management website bringing live shows, creative production, previous events, and ticket information together in a cinematic, image-led experience.",
+    challenge: "Give live entertainment a distinctive visual presence while keeping show discovery and ticket information easy to find.",
+    solution: "An atmospheric website with dedicated areas for shows, previous events, creative services, team introductions, and external ticket links.",
+    features: ["Live show presentation", "Tour and event information", "External ticket links", "Previous shows", "Creative services presentation", "Responsive navigation"],
+    tech: ["Astro", "CSS", "JavaScript", "Responsive Design"],
+    technical: "The public Astro website connects show and service pages with external ticket information. Ticket purchases happen through the linked provider; the portfolio does not claim an internal payment platform.",
+    value: "A cohesive public presence for discovering shows and finding the next step."
+  }
+);
+// Only approved public project names are included here.
+window.PORTFOLIO_DATA.upcomingProjects = [
+  { title: "Your Estates Philippines", status: "In Development" }
+];
+
 window.PORTFOLIO_DATA.expertise = [
   { title: "WordPress Development", headline: "A website that works harder.", description: "Professional WordPress websites and custom functionality, built to support how your business operates.", capabilities: ["WordPress", "WooCommerce", "Elementor", "Custom plugins", "Maintenance", "Performance", "Troubleshooting"], link: "/services/" },
   { title: "Web Development", headline: "Clear design. Considered development.", description: "Responsive websites with a clear customer journey, a confident identity, and a practical path to the next step.", capabilities: ["Custom websites", "Responsive UI", "Landing pages", "SEO foundations", "Performance", "Lead capture"], link: "/work/" },

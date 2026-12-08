@@ -50,7 +50,7 @@ try {
   record(await page.locator('.explorer-detail').isHidden(),'Empty project search');
   await page.locator('.explorer-search input').fill('');
   await page.locator('[data-project-filter="systems"]').click();
-  record(await page.locator('[data-project-index]:visible').count()===3,'Systems filter');
+  record(await page.locator('[data-project-index]:visible').count()===4,'Systems filter');
   await page.locator('[data-project-filter="all"]').click();
   await page.locator('[data-project-index="0"]').focus();await page.keyboard.press('ArrowDown');
   record(await page.locator('[data-project-index="1"]').getAttribute('aria-selected')==='true','Project keyboard navigation');
@@ -59,7 +59,7 @@ try {
   await page.locator('.command-dialog input').fill('rsm');
   record((await page.locator('.command-results').innerText()).includes('Open Resume'),'Fuzzy command search');
   await page.keyboard.press('Enter');await page.waitForURL('**/resume/');
-  record(await page.locator('.app-sidebar').isVisible(),'Resume shared shell');
+  record(await page.locator('.app-topbar').isVisible(),'Resume shared shell');
   await page.keyboard.press('Meta+k');record(await page.locator('.command-dialog').isVisible(),'Cmd K opens search');
   await page.keyboard.press('Escape');record(!await page.locator('.command-dialog').isVisible(),'Escape closes palette');
   await page.locator('[data-open-command]').click();
@@ -131,7 +131,7 @@ try {
   }
   await visit('/Portfolio/#projects');
   await page.waitForURL('**/Portfolio/work/');
-  record((await page.locator('.project-preview-heading h3').innerText())==='Acerbox Builds','Subdirectory project route');
+  record((await page.locator('.project-preview-heading h3').innerText())==='Quality General Services','Subdirectory project route');
   record((await page.locator('.app-brand').getAttribute('href')).endsWith('/Portfolio/'),'Subdirectory shell links');
   record(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)==='auto','Reduced motion scroll');
   record(await page.locator('.workspace-boot').count()===0,'Reduced motion no intro');

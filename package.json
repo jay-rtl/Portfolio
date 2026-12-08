@@ -5,6 +5,7 @@
   "description": "Static portfolio with local-only preview and validation tools.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs --dist --port 4322",
     "build": "node scripts/build.mjs",
     "lint": "node scripts/check.mjs",
     "test": "node --test tests/*.test.mjs",
@@ -12,8 +13,9 @@
     "test:browser": "node scripts/browser-qa.mjs && node scripts/interaction-qa.mjs",
     "audit": "node scripts/lighthouse-qa.mjs",
     "prebuild": "node scripts/vendor-motion.mjs",
-    "test:refinement": "node scripts/refinement-qa.mjs",
-    "test:obsidian": "node scripts/obsidian-qa.mjs",
+    "test:refinement": "node scripts/chrome-qa.mjs",
+    "test:obsidian": "node scripts/chrome-qa.mjs",
+    "test:chrome": "node scripts/chrome-qa.mjs",
     "test:navigation": "node scripts/navigation-qa.mjs"
   },
   "devDependencies": {

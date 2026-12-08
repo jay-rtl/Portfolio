@@ -10,7 +10,7 @@
     const shell = components.shell(home, active);
     const app = document.createElement('div');
     app.className = 'app-window';
-    app.innerHTML = shell.top + '<div class="app-layout">' + shell.side + '</div>';
+    app.innerHTML = shell.top + '<div class="app-layout sidebar-collapsed">' + shell.side + '</div>';
     main.before(app);
     app.querySelector('.app-layout').append(main);
     main.classList.add('workspace-main');

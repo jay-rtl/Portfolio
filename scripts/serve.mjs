@@ -1,10 +1,11 @@
 import { createServer } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
 import path from 'node:path';
-import { resolvePublicPath } from './project.mjs';
+import { resolvePublicPath, root } from './project.mjs';
 
 const portIndex = process.argv.indexOf('--port');
 const port = portIndex >= 0 ? Number(process.argv[portIndex + 1]) : 4321;
+const directory=process.argv.includes('--dist')?path.join(root,'dist'):root;
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Provide a valid --port.');
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -16,7 +17,7 @@ const types = {
 };
 const server = createServer((request,response) => {
   if (!['GET','HEAD'].includes(request.method)) { response.writeHead(405).end(); return; }
-  const file = resolvePublicPath(request.url);
+  const file = resolvePublicPath(request.url,directory);
   if (!file || !statSync(file).isFile()) { response.writeHead(404).end('Not found'); return; }
   response.writeHead(200, {
     'Content-Type': types[path.extname(file)] || 'application/octet-stream',

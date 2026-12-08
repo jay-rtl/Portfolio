@@ -14,7 +14,7 @@
   const narrative = (label, heading, text) =>
     '<section class="case-section"><div class="wrap case-narrative"><span class="eyebrow">' + label +
     '</span><div><h2>' + escape(heading) + '</h2><p>' + escape(text) + '</p></div></div></section>';
-  const live = p.url ? '<a class="button button-primary" href="' + escape(p.url) + '" target="_blank" rel="noopener">View Live Website ' + icon() + '</a>' : '';
+  const live = p.url ? '<a class="button button-primary" href="' + escape(p.url) + '" target="_blank" rel="noopener">' + (p.isConcept?'View public preview':'View Live Website') + ' ' + icon() + '</a>' : '';
   main.innerHTML =
     '<section class="page-hero"><div class="wrap"><a class="text-link case-back" href="' + href('/work/') + '">All projects ' + icon('arrow-right') +
     '</a><span class="eyebrow">Project ' + number + ' / ' + escape(p.projectType || p.category) + '</span><h1>' + escape(p.title) + '</h1>' +
@@ -26,7 +26,7 @@
     '<section class="case-image-section"><div class="wrap"><a class="case-image" href="' + href('/' + p.image) +
     '" target="_blank" rel="noopener" aria-label="Open full ' + escape(p.title) + ' screenshot"><div class="browser"><div class="browser-bar"><span></span><span></span><span></span><small>' +
     escape(p.title) + '</small></div><img src="' + href('/' + p.image) + '" alt="' + escape(p.imageAlt || p.title + ' website screenshot') +
-    '" width="1200" height="650" decoding="async"></div></a></div></section>' +
+    '" width="'+(p.imageWidth||1200)+'" height="'+(p.imageHeight||650)+'" decoding="async"></div></a></div></section>' +
     narrative('01 / Overview', 'Built around a business need.', overview) +
     narrative('02 / The challenge', 'What needed to work better.', challenge) +
     narrative('03 / The solution', 'A considered approach.', solution) +

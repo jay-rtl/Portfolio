@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sheet" x1="741" y1="305" x2="825" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#020202"/><stop offset=".36" stop-color="#090909"/>
+      <stop offset=".6" stop-color="#181818"/><stop offset=".72" stop-color="#303030"/>
+      <stop offset=".79" stop-color="#131313"/><stop offset="1" stop-color="#020202"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="220" y1="545" x2="1430" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#000"/><stop offset=".19" stop-color="#252525"/>
+      <stop offset=".29" stop-color="#aaa"/><stop offset=".35" stop-color="#242424"/>
+      <stop offset=".54" stop-color="#080808"/><stop offset=".77" stop-color="#454545"/>
+      <stop offset=".86" stop-color="#bbb"/><stop offset=".94" stop-color="#202020"/><stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <radialGradient id="softbox" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#b7b7b7" stop-opacity=".64"/><stop offset=".23" stop-color="#7d7d7d" stop-opacity=".43"/>
+      <stop offset=".66" stop-color="#555" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <path id="sweep" d="M-100 780C230 772 411 639 573 458C714 300 750 250 938 230C1171 206 1264 107 1436-84L1628-84C1403 155 1265 281 1015 307C840 326 767 365 609 528C397 747 198 825-100 848Z"/>
+    <clipPath id="inside"><use href="#sweep"/></clipPath>
+  </defs>
+  <use href="#sweep" fill="url(#sheet)"/>
+  <g clip-path="url(#inside)" fill="url(#softbox)">
+    <ellipse cx="589" cy="468" rx="120" ry="44" transform="rotate(-45 589 468)"/>
+    <ellipse cx="1272" cy="125" rx="170" ry="59" transform="rotate(-43 1272 125)"/>
+  </g>
+  <path d="M-100 780C230 772 411 639 573 458C714 300 750 250 938 230C1171 206 1264 107 1436-84" stroke="url(#edge)" stroke-width="2.3"/>
+  <path d="M-100 848C198 825 397 747 609 528C767 365 840 326 1015 307C1265 281 1403 155 1628-84" stroke="url(#edge)" stroke-width="1.2"/>
+</svg>

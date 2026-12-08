@@ -11,7 +11,7 @@ try {
   for(const width of [1440,390,320]) {
     await page.setViewportSize({width,height:900});await page.goto(base+'/');
     for(const [id,route,selector] of pages) {
-      if(width<=760)await page.locator('.sidebar-toggle').click();
+      await page.locator('.sidebar-toggle').click();
       await page.locator('.workspace-nav [data-nav="'+id+'"]').click();
       await page.waitForURL(url=>url.pathname===route&&!url.hash);
       assert.equal(await page.locator('body').getAttribute('data-workspace'),id);
