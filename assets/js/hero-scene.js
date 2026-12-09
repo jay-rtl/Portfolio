@@ -51,7 +51,8 @@
     entrance?.progress(1);entrance?.kill();entrance=null;
     transition?.kill();resetRigs();
     details(index);changing=true;scene.setAttribute('aria-busy','true');
-    const full=href('/'+p.image),small=href('/'+p.image.replace('.webp','-small.webp'));
+    const laptop=p.laptopPreview||p;
+    const full=href('/'+laptop.image),small=href('/'+laptop.image.replace('.webp','-small.webp'));
     const mobile=href('/img/'+p.slug+'-hero-mobile.webp');
     if(gsap&&!reduced.matches&&visible) {
       transition=gsap.timeline().to(rigs[0],{y:-12,rotation:-1,opacity:.35,duration:.22,ease:'power2.in'},0)
@@ -62,7 +63,7 @@
       await Promise.all([loadImage(compact.matches?small:full),loadImage(mobile)]);
       if(token!==revision)return;
       transition?.kill();
-      desktop.width=p.imageWidth||1200;desktop.height=p.imageHeight||650;
+      desktop.width=laptop.imageWidth||1200;desktop.height=laptop.imageHeight||650;
       source.srcset=small;desktop.src=full;desktop.alt=p.imageAlt||p.title+' public homepage';phone.src=mobile;
       displayed=index;
       if(gsap&&!reduced.matches&&visible) {
