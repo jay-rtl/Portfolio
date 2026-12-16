@@ -91,3 +91,16 @@ window.PORTFOLIO_DATA.workflow = [
   };
   window.PORTFOLIO_DATA.projects.forEach(project => Object.assign(project, presentation[project.slug] || {}));
 })();
+
+// Explicit opt-in after read-only header and sandboxed browser checks.
+// Recheck with scripts/check-preview-compatibility.mjs before changing eligibility.
+(() => {
+  const compatible = new Set(['quality-general-services','comfort-base','australis-live','acerbox-builds','esperanza-coaching','margarita-grigoryan','fcj-printing','the-journey-home','tastar','ihelp-friendship']);
+  window.PORTFOLIO_DATA.projects.forEach(project => {
+    project.livePreview = {
+      enabled: Boolean(project.url && compatible.has(project.slug)),
+      checkedAt: '2026-12-16',
+      reason: !project.url ? 'No public URL' : compatible.has(project.slug) ? 'Desktop and mobile iframe checks passed' : 'Client embedding policy blocks third-party frames'
+    };
+  });
+})();

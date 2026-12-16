@@ -18,8 +18,10 @@ function components(prefix) {
   return { C: context.window.WORKSPACE_COMPONENTS, D: context.window.WORKSPACE_DATA, projects: context.window.PORTFOLIO_DATA.projects, context };
 }
 const homeOnly=process.argv.includes('--home');
+const requestedViews=process.argv.find(arg=>arg.startsWith('--views='))?.slice(8).split(',');
 for (const [file,kind] of [['index.html','home'],['work/index.html','projects'],['services/index.html','services'],['systems/index.html','systems'],['skills/index.html','stack'],['testimonials/index.html','testimonials'],['contact/index.html','contact'],['about/index.html','about']]) {
   if(homeOnly&&kind!=='home')continue;
+  if(requestedViews&&!requestedViews.includes(kind))continue;
   const prefix=kind==='home'?'':'../';
   const { C,D,projects }=components(prefix);
   const explorer=()=>C.sectionHead('PROJECT EXPLORER / '+String(projects.length).padStart(2,'0')+' PROJECTS','Built for the real world.','Select a project to explore the interface, the challenge, and the thinking behind it.')+C.projectExplorer()+'<noscript><nav aria-label="All case studies">'+projects.map(p=>'<p><a href="'+prefix+'work/'+p.slug+'/">'+p.title+'</a></p>').join('')+'</nav></noscript>';
@@ -49,7 +51,7 @@ for (const [file,kind] of [['index.html','home'],['work/index.html','projects'],
   }
   writeFileSync(target,html.replace(/[ \t]+$/gm,''));
 }
-if(homeOnly){console.log('Generated only the homepage; all other page sources were preserved.');process.exit(0);}
+if(homeOnly||requestedViews){console.log('Generated only the requested pages; all other page sources were preserved.');process.exit(0);}
 const {projects,context,C}=components('../../');
 context.window.PORTFOLIO_UI.icon=(name='arrow-up-right')=>'<img class="icon-arrow" src="../../assets/icons/'+name+'.svg" alt="" aria-hidden="true">';
 context.window.PORTFOLIO_UI.tag=value=>'<span class="tag">'+context.window.PORTFOLIO_UI.escape(value)+'</span>';

@@ -36,15 +36,15 @@
         <p class="hero-location">Based in the Philippines. Working worldwide.</p>
       </div>
       <div class="hero-stage" data-hero-stage>
-        <section class="hero-showcase" data-hero-showcase data-art-directed-hero aria-label="Featured projects" aria-roledescription="carousel">
+        <section class="hero-showcase" data-hero-showcase data-art-directed-hero data-live-preview="${p.slug}" aria-label="Featured projects" aria-roledescription="carousel">
           <div class="device-composition" data-device-composition>
             <div class="scene-floor" aria-hidden="true"></div>
             <div class="desktop-rig" data-scene-layer="desktop">
               <div class="device-float" data-parallax="desktop"><div class="laptop-pose"><div class="desktop-device" data-device-surface>
                 <span class="desktop-camera" aria-hidden="true"></span>
-                <a class="showcase-image" data-hero-project-link href="${href('/work/'+p.slug+'/')}" aria-label="Explore Quality General Services project" data-hero-screen-link>
+                <div class="showcase-image" data-preview-screen="desktop"><a class="preview-screenshot-link" data-hero-project-link href="${href('/work/'+p.slug+'/')}" aria-label="Explore Quality General Services project" data-hero-screen-link>
                   <picture><source data-hero-project-thumb media="(max-width:760px)" srcset="${href('/'+p.image.replace('.webp','-small.webp'))}"><img data-hero-project-image src="${href('/'+p.image)}" alt="${e(p.imageAlt)}" width="1440" height="1000" fetchpriority="high" decoding="async"></picture>
-                </a>
+                </a></div>
                 <span class="device-sheen" aria-hidden="true"></span>
               </div>
               <div class="laptop-deck" aria-hidden="true"><span class="laptop-keys"></span><span class="laptop-trackpad"></span><span class="laptop-lip"></span></div>
@@ -52,7 +52,7 @@
             </div>
             <div class="phone-rig" data-scene-layer="phone" aria-hidden="true">
               <div class="device-float" data-parallax="phone"><div class="phone-device" data-device-surface>
-                <div class="phone-screen"><img data-hero-phone-image src="${href('/img/quality-general-services-hero-mobile.webp')}" alt="" width="390" height="844" decoding="async" fetchpriority="low"></div>
+                <div class="phone-screen" data-preview-screen="mobile"><img data-hero-phone-image src="${href('/img/quality-general-services-hero-mobile.webp')}" alt="" width="390" height="844" decoding="async" fetchpriority="low"></div>
                 <span class="phone-camera"></span><span class="phone-home"></span><span class="device-sheen"></span>
               </div></div>
             </div>
@@ -61,6 +61,7 @@
             <div class="scene-project-copy"><p class="scene-project-kicker">Selected work <span aria-hidden="true">/</span> <span data-hero-project-location>Canada</span></p><h2><a data-hero-project-link data-hero-project-title href="${href('/work/'+p.slug+'/')}" >Quality General Services</a></h2><p data-hero-project-category>Full-Stack Website &amp; Business Management System</p></div>
             <div class="scene-project-controls"><div class="showcase-controls"><button type="button" data-hero-prev aria-label="Previous featured project">${icon('left')}</button><span class="showcase-counter"><span data-hero-project-number>01</span><span class="scene-count-divider" aria-hidden="true"></span><span class="sr-only">of </span>03</span><button type="button" data-hero-next aria-label="Next featured project">${icon('right')}</button></div><div class="hero-project-selector" aria-label="Choose a featured project">${featured.map((slug,i)=>'<button type="button" data-hero-select="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Show '+e(data.projects.find(project=>project.slug===slug).title)+'"><span aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span></button>').join('')}</div></div>
           </div>
+          ${C.previewCaption(p)}
           <p class="sr-only" aria-live="polite" data-hero-project-status></p>
         </section>
       </div>

@@ -6,6 +6,8 @@ const base=process.env.PREVIEW_URL||'http://localhost:4321';
 mkdirSync('.preview',{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const context=await browser.newContext({viewport:{width:1440,height:900}});
+// Exercise the retained screenshot/animation fallback independently of live sites.
+await context.route('**/assets/js/live-preview.js*',route=>route.fulfill({body:'',contentType:'application/javascript'}));
 const page=await context.newPage();
 const checks=[],errors=[];
 page.on('pageerror',e=>errors.push(e.message));

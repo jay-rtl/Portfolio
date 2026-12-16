@@ -546,3 +546,38 @@ body.mobile-menu-open {overflow:hidden;}
 @media(prefers-reduced-motion:reduce) {
   .cinematic-hero *, .cinematic-hero *::before,.cinematic-hero *::after {animation:none!important;transition:none!important;}
 }
+
+/* live-preview.css */
+/* Live content uses the existing screens and never changes the device geometry. */
+.live-preview-tools {display:none;}
+.has-live-previews .live-preview-tools {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;}
+.live-preview-tools[hidden],.live-preview-tools [hidden],.live-preview-note[hidden] {display:none!important;}
+.live-preview-note {flex-basis:100%;margin:0;color:#a7adb5;font:11px/1.65 var(--font-ui);}
+.live-preview-note a {display:inline-flex;align-items:center;gap:4px;min-height:24px;margin-left:8px;text-decoration:underline;text-underline-offset:3px;}
+.live-preview-note .ui-icon {width:12px;height:12px;}
+.live-preview-screen {position:relative;overflow:hidden;aspect-ratio:1.85;background:#080a0d;}
+.obsidian .live-preview-screen img {display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top;}
+.live-preview-screen>a {display:block;height:100%;}
+.live-preview-layer {position:absolute;inset:0;z-index:2;overflow:hidden;background:transparent;overscroll-behavior:contain;pointer-events:none;}
+.live-preview-layer iframe {display:block;position:absolute;top:0;left:0;max-width:none;max-height:none;border:0;transform-origin:0 0;background:#fff;visibility:hidden;}
+.live-preview-layer.is-loaded {pointer-events:auto;}
+.live-preview-layer.is-loaded iframe {visibility:visible;}
+.project-preview-shell[data-preview-active=true] .project-window {transform:none!important;}
+.obsidian .project-preview-shell[data-preview-active=true] .project-window img {transform:none;}
+.mobile-project-card>.project-preview-shell .live-preview-tools {padding:0 16px 12px;}
+.cinematic-hero .showcase-image>.preview-screenshot-link {display:block;width:100%;height:100%;}
+.cinematic-hero .showcase-image>.preview-screenshot-link:focus-visible {outline:2px solid #e2e8f0;outline-offset:-3px;}
+.phone-screen {position:relative;}
+.phone-camera,.phone-home {pointer-events:none;}
+.hero-showcase[data-preview-active=true] .phone-rig {pointer-events:auto;}
+.hero-showcase[data-preview-active=true] .laptop-pose,
+.hero-showcase[data-preview-active=true] .phone-device {pointer-events:none;}
+.hero-showcase[data-preview-active=true] .live-preview-layer.is-loaded {pointer-events:auto;}
+.cinematic-hero .hero-showcase>.live-preview-tools {margin-left:24%;}
+@media(max-width:760px) {
+  .cinematic-hero .hero-showcase>.live-preview-tools {margin-left:0;}
+  .live-preview-tools {gap:6px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .live-preview-tools * {transition:none!important;}
+}

@@ -33,6 +33,9 @@
 
   const details=i=>{
     const p=projects[i];
+    scene.dataset.livePreview=p.slug;
+    const visit=scene.querySelector('.live-preview-note a');
+    if(visit)visit.href=p.url;
     scene.querySelector('[data-hero-project-title]').textContent=p.title;
     scene.querySelector('[data-hero-project-category]').textContent=p.projectType||p.category;
     scene.querySelector('[data-hero-project-location]').textContent=p.location||(p.slug==='tastar'?'Australia':'New Zealand');
@@ -46,6 +49,7 @@
   });
   const resetRigs=()=>{if(gsap)gsap.set(rigs,{clearProps:'transform,opacity'});};
   const select=async next=>{
+    document.dispatchEvent(new CustomEvent('preview-project-change'));
     index=(next+projects.length)%projects.length;
     const token=++revision,p=projects[index];
     entrance?.progress(1);entrance?.kill();entrance=null;
@@ -73,21 +77,24 @@
       } else {resetRigs();changing=false;}
       scene.setAttribute('aria-busy','false');
       status.textContent='Project '+(index+1)+' of '+projects.length+': '+p.title;
+      scene.dispatchEvent(new CustomEvent('preview-project-ready',{bubbles:true}));
     } catch {
       if(token!==revision)return;
       transition?.kill();resetRigs();index=displayed;details(index);changing=false;scene.setAttribute('aria-busy','false');
       status.textContent='The project preview could not load. Please try again.';
+      scene.dispatchEvent(new CustomEvent('preview-project-ready',{bubbles:true}));
     }
   };
   scene.querySelector('[data-hero-prev]').addEventListener('click',()=>select(index-1));
   scene.querySelector('[data-hero-next]').addEventListener('click',()=>select(index+1));
   selectors.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
   scene.addEventListener('keydown',event=>{
+    if(event.target.closest('[data-preview-controls]'))return;
     if(!['ArrowRight','ArrowLeft'].includes(event.key))return;
     event.preventDefault();select(index+(event.key==='ArrowRight'?1:-1));
   });
   let touch;
-  scene.addEventListener('touchstart',event=>{touch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;},{passive:true});
+  scene.addEventListener('touchstart',event=>{touch=event.touches.length===1&&!event.target.closest('[data-preview-controls]')?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;},{passive:true});
   scene.addEventListener('touchend',event=>{
     if(!touch||!event.changedTouches.length)return;
     const dx=event.changedTouches[0].clientX-touch.x,dy=event.changedTouches[0].clientY-touch.y;touch=null;
@@ -111,7 +118,7 @@
   };
   const update=()=>{
     frame=0;
-    if(!fine.matches||reduced.matches||!visible||changing||document.hidden||!bounds||hero.dataset.sceneReady!=='true')return;
+    if(scene.dataset.previewActive==='true'||!fine.matches||reduced.matches||!visible||changing||document.hidden||!bounds||hero.dataset.sceneReady!=='true')return;
     const x=Math.max(-1,Math.min(1,(pointer.x-bounds.left)/bounds.width*2-1));
     const y=Math.max(-1,Math.min(1,(pointer.y-bounds.top)/bounds.height*2-1));
     [[5,3],[-7,-4]].forEach(([dx,dy],i)=>{setters[i]?.x(x*dx);setters[i]?.y(y*dy);});
@@ -124,6 +131,7 @@
     pointer={x:event.clientX,y:event.clientY};if(!frame)frame=requestAnimationFrame(update);
   },{passive:true});
   hero.addEventListener('pointerleave',reset);
+  scene.addEventListener('preview-state-change',reset);
   addEventListener('resize',()=>{bounds=hero.getBoundingClientRect();reset();},{passive:true});
   const visibility=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible){entrance?.progress(1);transition?.progress(1);reset();}},{threshold:0});visibility.observe(hero);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){entrance?.progress(1);transition?.progress(1);reset();}});
