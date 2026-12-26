@@ -33,7 +33,7 @@
         <p class="hero-role">Web Developer &amp;<br>Business Systems Developer</p>
         <p class="hero-statement">The website people see.<br>The systems that make it work.</p>
         <div class="actions hero-actions"><a class="button button-primary" href="${href('/work/')}">Explore my work ${icon('external')}</a><a class="hero-contact-link" href="${href('/contact/')}">Let’s talk</a></div>
-        <p class="hero-location">Based in the Philippines. Working worldwide.</p>
+        <p class="hero-location">Based in Cebu, Philippines. Working worldwide.</p>
       </div>
       <div class="hero-stage" data-hero-stage>
         <section class="hero-showcase" data-hero-showcase data-art-directed-hero data-live-preview="${p.slug}" aria-label="Featured projects" aria-roledescription="carousel">
@@ -65,6 +65,6 @@
           <p class="sr-only" aria-live="polite" data-hero-project-status></p>
         </section>
       </div>
-    </div><section class="home-practice"><div><span class="eyebrow">BEYOND THE HOMEPAGE</span><h2>The experience up front.<br>The system behind it.</h2></div><div><p>From a clear first impression to the tools your team uses every day. I develop websites and business systems as parts of the same experience.</p><a class="text-link" href="${href('/systems/')}">Explore business systems ${icon('external')}</a></div></section>`;
+    </div><section class="home-practice"><div><span class="eyebrow">BEYOND THE HOMEPAGE</span><h2>The experience up front.<br>The system behind it.</h2></div><div><p>I build <a href="${href('/services/')}">business websites and redesigns</a> alongside the booking, enquiry and admin systems your team uses every day.</p><a class="text-link" href="${href('/systems/')}">Explore business systems ${icon('external')}</a></div></section>`;
   };
 })();
